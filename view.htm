@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahamed — Gym Life</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080808;--bg2:#111;--bg3:#1a1a1a;--text:#f5f5f5;--muted:#555;--border:#1e1e1e;--y:#E8FF00;--o:#ff6b00;--c:#00e5ff;--g:#00ff87}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(8,8,8,.96);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:50px}
+.logo{font-size:15px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.logo b{color:var(--y)}
+.view-badge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(255,107,0,.15);color:var(--o);border:1px solid rgba(255,107,0,.3);text-transform:uppercase;letter-spacing:.06em}
+.nav-links{display:flex;gap:2px}
+.nav-links a{padding:5px 11px;border-radius:6px;font-size:11px;font-weight:700;color:var(--muted);text-decoration:none;cursor:pointer;transition:.15s;text-transform:uppercase;letter-spacing:.06em}
+.nav-links a:hover,.nav-links a.on{color:var(--y)}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 1.5rem 3rem;max-width:800px;margin:0 auto}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:80px 1.5rem 3rem;max-width:900px;margin:0 auto;position:relative}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--y);border:1px solid rgba(232,255,0,.25);padding:4px 14px;border-radius:20px;margin-bottom:1.5rem;display:inline-block}
+.hero-h1{font-size:clamp(52px,12vw,110px);font-weight:900;letter-spacing:-.05em;line-height:.9;text-transform:uppercase;margin-bottom:1rem}
+.hero-h1 span{display:block;color:var(--y)}
+.hero-sub{font-size:13px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2.5rem}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.hs-v{font-size:30px;font-weight:900;color:var(--y);letter-spacing:-.03em}
+.hs-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+.scroll-hint{position:absolute;bottom:2rem;left:1.5rem;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.strip{background:var(--y);padding:12px 0;overflow:hidden;white-space:nowrap}
+.strip-inner{display:inline-block;animation:scrollx 18s linear infinite;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#000}
+@keyframes scrollx{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-40px);transition:opacity .6s ease,transform .6s ease}
+.reveal-l.visible{opacity:1;transform:translateX(0)}
+.s-tag{font-size:10px;font-weight:700;color:var(--y);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.4rem}
+.s-h{font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:1.5rem;line-height:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.5rem}
+.acard{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.acard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--y)}
+.acard-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.acard-v{font-size:15px;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.tag{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.ty{background:rgba(232,255,0,.1);color:var(--y);border:1px solid rgba(232,255,0,.2)}
+.to{background:rgba(255,107,0,.1);color:var(--o);border:1px solid rgba(255,107,0,.2)}
+.tc{background:rgba(0,229,255,.1);color:var(--c);border:1px solid rgba(0,229,255,.2)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.card-hd{padding:13px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s}
+.card-hd:hover{background:var(--bg3)}
+.badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:4px;text-transform:uppercase;letter-spacing:.05em}
+.by{background:rgba(232,255,0,.12);color:var(--y)}
+.bo{background:rgba(255,107,0,.12);color:var(--o)}
+.bc{background:rgba(0,229,255,.12);color:var(--c)}
+.bx{background:var(--bg3);color:var(--muted)}
+.card-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.chev{margin-left:auto;color:var(--muted);transition:transform .2s;font-size:18px;line-height:1}
+.chev.op{transform:rotate(180deg)}
+.card-body{display:none}
+.card-body.op{display:block}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{padding:8px 14px;font-size:10px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--border);background:var(--bg3);text-align:left;text-transform:uppercase;letter-spacing:.06em}
+td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+.wr td{color:var(--muted);font-style:italic;font-size:11px}
+.skg{color:var(--y);font-weight:700}
+.kg-display{color:var(--y);font-weight:700;font-size:13px}
+/* CHECKLIST VIEW ONLY */
+.cl{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.cl-day{padding:9px 16px;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;background:var(--bg3);border-bottom:1px solid var(--border)}
+.ci{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border)}
+.ci:last-child{border-bottom:none}
+.cb{width:18px;height:18px;border-radius:4px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cb.dn{background:var(--y);border-color:var(--y)}
+.cb.dn::after{content:'✓';font-size:11px;font-weight:900;color:#000}
+.ci-t{font-size:12px;flex:1;font-weight:500}
+.ci-t.dn{text-decoration:line-through;color:var(--muted)}
+.ci-tm{font-size:10px;color:var(--muted);margin-right:6px}
+.ci-c{font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase}
+.cg{background:rgba(232,255,0,.1);color:var(--y)}
+.cr{background:rgba(0,229,255,.1);color:var(--c)}
+.cw{background:rgba(255,107,0,.1);color:var(--o)}
+.cf{background:rgba(0,255,135,.1);color:var(--g)}
+.cci{background:rgba(255,255,255,.06);color:#fff}
+.cm{background:rgba(255,100,150,.12);color:#ff6eb0}
+.cs{background:rgba(160,100,255,.12);color:#b47fff}
+.cgl{background:rgba(255,220,80,.1);color:#ffd84d}
+.cj{background:rgba(100,180,255,.1);color:#64b4ff}
+/* PROGRESS */
+.pb{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:8px}
+.pb-t{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.pr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pr:last-child{margin-bottom:0}
+.pn{font-size:11px;color:var(--muted);min-width:120px;text-transform:uppercase;letter-spacing:.04em}
+.pb2{flex:1;height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.pf{height:100%;border-radius:2px;transition:width .7s}
+.fy{background:var(--y)}.fo{background:var(--o)}.fc{background:var(--c)}
+.pv{font-size:12px;font-weight:800;min-width:44px;text-align:right}
+.pdiff{font-size:11px;min-width:36px;text-align:right}
+.pos{color:var(--g)}.neg{color:#ff3b3b}
+.ch-box{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:8px}
+.ch-t{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.ch-row{display:flex;align-items:flex-end;gap:4px;height:80px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.bfill{width:100%;border-radius:3px 3px 0 0;min-height:4px;background:var(--y)}
+.blbl{font-size:10px;color:var(--muted)}
+.bval{font-size:10px;font-weight:700;color:var(--y)}
+.log-entry{background:var(--bg3);border-radius:8px;padding:12px;margin-bottom:8px;font-size:12px;color:var(--muted);line-height:1.7;border-left:2px solid var(--y)}
+.log-date{font-size:10px;color:var(--y);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.fi{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;overflow:hidden}
+.fi-h{padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s}
+.fi-h:hover{background:var(--bg3)}
+.fi-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.fi-n{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.fi-d{font-size:10px;color:var(--muted);margin-top:1px}
+.fi-b{display:none;padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.7}
+.fi-b.op{display:block}
+.fi-tip{margin-top:8px;padding:8px 12px;border-radius:6px;font-size:11px;background:var(--bg3)}
+.readonly-notice{background:rgba(255,107,0,.08);border:1px solid rgba(255,107,0,.2);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--o);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">M<b>.</b>GymLife</div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span class="view-badge">👁 View only</span>
+    <div class="nav-links">
+      <a href="#hero" class="on" id="nh">Home</a>
+      <a href="#about" id="na">Profiel</a>
+      <a href="#routine" id="nr">Routine</a>
+      <a href="#agenda" id="ng">Agenda</a>
+      <a href="#progress" id="np">Progress</a>
+    </div>
+  </div>
+</nav>
+
+<div id="hero">
+  <div class="hero-tag">PPL · Jeff Nippard · Beginner 🇸🇴</div>
+  <h1 class="hero-h1">Gym<span>Mahamed</span></h1>
+  <p class="hero-sub">Almere · Windesheim · 25 jaar · Full Gym</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-v">80<small style="font-size:14px">kg</small></div><div class="hs-l">Gewicht</div></div>
+    <div class="hs"><div class="hs-v">1.75<small style="font-size:14px">m</small></div><div class="hs-l">Lengte</div></div>
+    <div class="hs"><div class="hs-v">26.1</div><div class="hs-l">BMI</div></div>
+    <div class="hs"><div class="hs-v">4–6×</div><div class="hs-l">Per week</div></div>
+  </div>
+  <div class="scroll-hint">↓ scroll down</div>
+</div>
+
+<div class="strip">
+  <div class="strip-inner">PUSH &nbsp;·&nbsp; PULL &nbsp;·&nbsp; LEGS &nbsp;·&nbsp; NO DAYS OFF &nbsp;·&nbsp; GRIND &nbsp;·&nbsp; PPL &nbsp;·&nbsp; JEFF NIPPARD &nbsp;·&nbsp; PUSH &nbsp;·&nbsp; PULL &nbsp;·&nbsp; LEGS &nbsp;·&nbsp; NO DAYS OFF &nbsp;·&nbsp; GRIND &nbsp;·&nbsp; PPL &nbsp;·&nbsp; JEFF NIPPARD &nbsp;·&nbsp;</div>
+</div>
+
+<section id="about">
+  <div class="reveal-l"><div class="s-tag">Profiel</div><div class="s-h">Over Mahamed</div></div>
+  <div class="reveal">
+    <div class="grid2">
+      <div class="acard"><div class="acard-l">Naam</div><div class="acard-v">Mahamed</div></div>
+      <div class="acard"><div class="acard-l">Leeftijd</div><div class="acard-v">25 jaar</div></div>
+      <div class="acard"><div class="acard-l">Stad</div><div class="acard-v">Almere</div></div>
+      <div class="acard"><div class="acard-l">Studie</div><div class="acard-v">Windesheim</div></div>
+      <div class="acard"><div class="acard-l">Niveau</div><div class="acard-v">Beginner</div></div>
+      <div class="acard"><div class="acard-l">Gym</div><div class="acard-v">Full gym</div></div>
+      <div class="acard"><div class="acard-l">Thuis</div><div class="acard-v">Push-ups</div></div>
+      <div class="acard"><div class="acard-l">Methode</div><div class="acard-v">Jeff Nippard</div></div>
+    </div>
+    <div class="tags">
+      <span class="tag ty">💪 Spieren</span>
+      <span class="tag to">🏋️ Kracht</span>
+      <span class="tag tc">🧘 Flexibiliteit</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip" style="background:var(--bg3)">
+  <div class="strip-inner" style="color:var(--y);animation-direction:reverse">BENCH &nbsp;·&nbsp; SQUAT &nbsp;·&nbsp; DEADLIFT &nbsp;·&nbsp; OHP &nbsp;·&nbsp; BARBELL ROW &nbsp;·&nbsp; BENCH &nbsp;·&nbsp; SQUAT &nbsp;·&nbsp; DEADLIFT &nbsp;·&nbsp; OHP &nbsp;·&nbsp; BARBELL ROW &nbsp;·&nbsp;</div>
+</div>
+
+<section id="routine">
+  <div class="reveal-l"><div class="s-tag">Jeff Nippard PPL · Beginner</div><div class="s-h">Weekly Routine</div></div>
+  <div class="reveal" id="routine-wrap"></div>
+  <div style="margin-top:2rem">
+    <div class="reveal-l"><div class="s-tag">Elke ochtend · 15 min</div><div class="s-h">Flexibiliteit</div></div>
+    <div class="reveal" id="flex-wrap"></div>
+  </div>
+</section>
+
+<section id="agenda">
+  <div class="reveal-l"><div class="s-tag">Wekelijks schema</div><div class="s-h">Checklist</div></div>
+  <div class="readonly-notice">👁 Je bekijkt Mahamed's live checklist — alleen lezen</div>
+  <div class="reveal" id="agenda-wrap"></div>
+</section>
+
+<section id="progress">
+  <div class="reveal-l"><div class="s-tag">Kracht & Volume</div><div class="s-h">Progress</div></div>
+  <div class="reveal">
+    <div class="ch-box">
+      <div class="ch-t">Wekelijks volume (kg totaal)</div>
+      <div class="ch-row" id="vol-chart"></div>
+    </div>
+    <div class="pb"><div class="pb-t" style="color:var(--y)">Push</div><div id="prog-push"></div></div>
+    <div class="pb"><div class="pb-t" style="color:var(--o)">Pull</div><div id="prog-pull"></div></div>
+    <div class="pb"><div class="pb-t" style="color:var(--c)">Legs</div><div id="prog-legs"></div></div>
+    <div style="margin-top:1rem">
+      <div class="s-tag" style="margin-bottom:.5rem">Laatste logs</div>
+      <div id="log-history"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" style="margin-top:2rem">
+  <div class="strip-inner">STAY CONSISTENT &nbsp;·&nbsp; TRUST THE PROCESS &nbsp;·&nbsp; EAT BIG LIFT BIG &nbsp;·&nbsp; STAY CONSISTENT &nbsp;·&nbsp; TRUST THE PROCESS &nbsp;·&nbsp; EAT BIG LIFT BIG &nbsp;·&nbsp;</div>
+</div>
+<p style="text-align:center;padding:2rem;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">M.GymLife · Mahamed · Almere 🇸🇴 · View Only</p>
+
+<script>
+var PPL=[
+  {day:"Maandag",lbl:"Push A",bdg:"by",rows:[
+    {ex:"Barbell bench press",sets:"2×5 warm-up",kg:"60% 1RM",w:1},
+    {ex:"Barbell bench press",sets:"3×8–10",kg:"40",s:1,key:"bench_mon"},
+    {ex:"Incline dumbbell press",sets:"3×10–12",key:"inc_mon"},
+    {ex:"Cable lateral raise",sets:"3×15–20",key:"lat_mon"},
+    {ex:"Tricep pushdown",sets:"3×12–15",key:"tri_mon"}
+  ]},
+  {day:"Dinsdag",lbl:"Pull A",bdg:"bc",rows:[
+    {ex:"Barbell row",sets:"2×5 warm-up",kg:"60% 1RM",w:1},
+    {ex:"Barbell row overhand",sets:"3×8–10",kg:"35",s:1,key:"row_tue"},
+    {ex:"Lat pulldown wide",sets:"3×10–12",key:"lat_tue"},
+    {ex:"Cable row close grip",sets:"3×12–15",key:"crow_tue"},
+    {ex:"Face pull",sets:"3×15–20",key:"fp_tue"},
+    {ex:"EZ-bar curl",sets:"3×10–12",key:"curl_tue"}
+  ]},
+  {day:"Woensdag",lbl:"Legs A",bdg:"bo",rows:[
+    {ex:"Back squat",sets:"2×5 warm-up",kg:"60% 1RM",w:1},
+    {ex:"Back squat",sets:"3×8–10",kg:"40",s:1,key:"sq_wed"},
+    {ex:"Romanian deadlift",sets:"3×8–10",key:"rdl_wed"},
+    {ex:"Leg press",sets:"3×10–12",key:"lp_wed"},
+    {ex:"Leg curl lying",sets:"3×12–15",key:"lc_wed"},
+    {ex:"Calf raise",sets:"3×15–20",key:"calf_wed"}
+  ]},
+  {day:"Donderdag",lbl:"Thuis + Flex",bdg:"bx",rows:[
+    {ex:"Push-ups",sets:"4× max reps",kg:"Lichaamsgewicht",key:"pu_thu"},
+    {ex:"Diamond push-ups",sets:"3×10–15",kg:"Lichaamsgewicht",key:"dpu_thu"},
+    {ex:"Pike push-ups",sets:"3×10",kg:"Lichaamsgewicht",key:"ppu_thu"},
+    {ex:"90/90 stretch",sets:"2×60 sec/kant",kg:"Mobiliteit"},
+    {ex:"Frog stretch",sets:"2×60 sec",kg:"Mobiliteit"}
+  ]},
+  {day:"Vrijdag",lbl:"Push B",bdg:"by",rows:[
+    {ex:"Overhead press",sets:"2×5 warm-up",kg:"60% 1RM",w:1},
+    {ex:"Overhead press",sets:"3×8–10",kg:"25",s:1,key:"ohp_fri"},
+    {ex:"DB shoulder press",sets:"3×10–12",key:"dbs_fri"},
+    {ex:"Cable fly low-high",sets:"3×12–15",key:"fly_fri"},
+    {ex:"Skull crusher",sets:"3×10–12",key:"sk_fri"}
+  ]},
+  {day:"Zaterdag",lbl:"Pull B",bdg:"bc",rows:[
+    {ex:"Deadlift",sets:"2×3 warm-up",kg:"70% 1RM",w:1},
+    {ex:"Deadlift",sets:"3×5–6",kg:"50",s:1,key:"dl_sat"},
+    {ex:"Chest-supported row",sets:"3×8–10",key:"csr_sat"},
+    {ex:"Lat pulldown",sets:"3×10–12",key:"lpd_sat"},
+    {ex:"Rear delt fly",sets:"3×15–20",key:"rdf_sat"},
+    {ex:"Hammer curl",sets:"3×12–15",key:"hc_sat"}
+  ]},
+  {day:"Zondag",lbl:"Legs B + Rust",bdg:"bo",rows:[
+    {ex:"Hack squat",sets:"3×10–12",key:"hs_sun"},
+    {ex:"Bulgarian split squat",sets:"3×8–10/kant",key:"bss_sun"},
+    {ex:"Leg extension",sets:"3×12–15",key:"le_sun"},
+    {ex:"Seated calf raise",sets:"3×15–20",key:"scr_sun"},
+    {ex:"Wandeling 30 min",sets:"1×",kg:"Actief herstel"}
+  ]}
+];
+
+var FLEX=[
+  {n:"Cat-cow",d:"10 herh · 2×",c:"#E8FF00",h:"Op handen en knieën. Adem in: rug hol. Adem uit: rug rond.",t:"Doe dit als allereerste — wekt de wervelkolom."},
+  {n:"90/90 heup stretch",d:"60 sec/kant · 2×",c:"#00e5ff",h:"Voorste been 90° voor je, achterste been 90° naast je.",t:"Jouw kernprobleem — elke dag, ook rustdagen."},
+  {n:"Frog stretch",d:"60 sec · 2×",c:"#ff6b00",h:"Knieën zo ver uit elkaar. Heupen zakken naar grond.",t:"Binnenkant heupen — helpt knieën samenvoegen."},
+  {n:"Kneeling heup flexor",d:"45 sec/kant · 2×",c:"#00ff87",h:"Knie op grond, andere voet voor. Heupen naar voren.",t:"Voorkant heupen — belangrijk voor squat diepte."},
+  {n:"Seated hamstring",d:"45 sec/kant · 2×",c:"#a89ff0",h:"Één been gestrekt. Leun voorover met rechte rug.",t:"Strakke hamstrings blokkeren ook je heupen."},
+  {n:"World's greatest stretch",d:"30 sec/kant · 2×",c:"#ff3b3b",h:"Lunge + draai bovenste arm omhoog. 2 sec vasthouden.",t:"Combineert heup + thorax + hamstring in één."}
+];
+
+var AGENDA=[
+  {day:"Maandag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"07:00",l:"Gym — Push A 💪",c:"cg"},{t:"08:00",l:"Flexibiliteit 15 min",c:"cf"},
+    {t:"09:00",l:"Skincare routine",c:"cgl"},{t:"12:00",l:"🕌 Dhuhr gebed",c:"cci"},{t:"13:00",l:"Mama bellen 📞",c:"cm"},
+    {t:"15:00",l:"🕌 Asr gebed",c:"cci"},{t:"16:00",l:"Schoolproject 📚",c:"cs"},{t:"18:00",l:"🕌 Maghrib gebed",c:"cci"},
+    {t:"20:00",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"},{t:"22:00",l:"Outfit plannen 👔",c:"cgl"}
+  ]},
+  {day:"Dinsdag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"07:00",l:"Gym — Pull A 💪",c:"cg"},{t:"08:00",l:"Flexibiliteit 15 min",c:"cf"},
+    {t:"09:00",l:"Skincare routine",c:"cgl"},{t:"12:00",l:"🕌 Dhuhr gebed",c:"cci"},{t:"15:00",l:"🕌 Asr gebed",c:"cci"},
+    {t:"16:00",l:"Schoolproject 📚",c:"cs"},{t:"18:00",l:"🕌 Maghrib + wandeling",c:"cci"},
+    {t:"20:00",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"}
+  ]},
+  {day:"Woensdag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"07:00",l:"Gym — Legs A 💪",c:"cg"},{t:"08:00",l:"Flexibiliteit 15 min",c:"cf"},
+    {t:"09:00",l:"Haar + grooming",c:"cgl"},{t:"12:00",l:"🕌 Dhuhr gebed",c:"cci"},{t:"15:00",l:"🕌 Asr gebed",c:"cci"},
+    {t:"18:00",l:"🕌 Maghrib gebed",c:"cci"},{t:"19:00",l:"Mama bellen 📞",c:"cm"},
+    {t:"20:00",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"}
+  ]},
+  {day:"Donderdag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"08:00",l:"Flexibiliteit 15 min",c:"cf"},{t:"09:00",l:"Thuis push-ups 💪",c:"cg"},
+    {t:"09:30",l:"Skincare routine",c:"cgl"},{t:"12:00",l:"🕌 Dhuhr gebed",c:"cci"},{t:"15:00",l:"🕌 Asr gebed",c:"cci"},
+    {t:"16:00",l:"Wandeling 30 min",c:"cw"},{t:"18:00",l:"🕌 Maghrib gebed",c:"cci"},
+    {t:"20:00",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"}
+  ]},
+  {day:"Vrijdag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"07:00",l:"Gym — Push B 💪",c:"cg"},{t:"08:00",l:"Flexibiliteit 15 min",c:"cf"},
+    {t:"12:00",l:"🕌 Jumu'ah — Vrijdaggebed",c:"cci"},{t:"13:00",l:"Best outfit aan 👔",c:"cgl"},
+    {t:"15:00",l:"🕌 Asr gebed",c:"cci"},{t:"18:00",l:"🕌 Maghrib gebed",c:"cci"},
+    {t:"20:00",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"}
+  ]},
+  {day:"Zaterdag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"07:30",l:"Flexibiliteit 15 min",c:"cf"},{t:"08:00",l:"Skincare + groom 💈",c:"cgl"},
+    {t:"09:00",l:"💼 Werk (09:00–18:00)",c:"cj"},{t:"12:00",l:"🕌 Dhuhr gebed",c:"cci"},{t:"15:00",l:"🕌 Asr gebed",c:"cci"},
+    {t:"18:30",l:"Gym — Pull B 💪",c:"cg"},{t:"19:30",l:"🕌 Maghrib gebed",c:"cci"},{t:"20:00",l:"Mama bellen 📞",c:"cm"},
+    {t:"20:30",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"}
+  ]},
+  {day:"Zondag",items:[
+    {t:"Fajr",l:"🕌 Fajr gebed",c:"cci"},{t:"07:30",l:"Gym — Legs B 💪",c:"cg"},{t:"08:45",l:"Flexibiliteit 15 min",c:"cf"},
+    {t:"09:15",l:"Skincare + outfit 👔",c:"cgl"},{t:"10:00",l:"💼 Werk (10:00–17:00)",c:"cj"},
+    {t:"12:00",l:"🕌 Dhuhr gebed",c:"cci"},{t:"15:00",l:"🕌 Asr gebed",c:"cci"},
+    {t:"17:30",l:"Wandeling 30 min",c:"cw"},{t:"18:00",l:"🕌 Maghrib gebed",c:"cci"},
+    {t:"19:00",l:"Week planning ✍️",c:"cs"},{t:"20:00",l:"Lezen 30 min",c:"cr"},{t:"21:30",l:"🕌 Isha gebed",c:"cci"}
+  ]}
+];
+
+var labels={cg:'gym',cr:'lezen',cw:'walk',cf:'flex',cci:'gebed',cm:'mama',cs:'school',cgl:'glow',cj:'werk'};
+
+function load(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;}}
+
+var weights=load('mg_weights',{});
+var checks=load('mg_checks',{});
+var logs=load('mg_logs',[]);
+
+function buildRoutine(){
+  var w=document.getElementById('routine-wrap');var h='';
+  PPL.forEach(function(d,i){
+    h+='<div class="card"><div class="card-hd" onclick="tog(\'rb'+i+'\',\'rc'+i+'\')">';
+    h+='<span class="badge '+d.bdg+'">'+d.lbl+'</span><span class="card-title">'+d.day+'</span>';
+    h+='<span class="chev" id="rc'+i+'">⌄</span></div><div class="card-body" id="rb'+i+'">';
+    h+='<table><thead><tr><th style="width:40%">Oefening</th><th style="width:28%">Sets & Reps</th><th style="width:32%">Gewicht</th></tr></thead><tbody>';
+    d.rows.forEach(function(r){
+      if(r.w){
+        h+='<tr class="wr"><td>⟳ '+r.ex+'</td><td>'+r.sets+'</td><td style="color:var(--muted)">'+r.kg+'</td></tr>';
+      } else {
+        var kg=r.key&&weights[r.key]?'<span class="kg-display">'+weights[r.key]+' kg</span>':(r.kg?'<span style="color:var(--muted);font-size:11px">'+r.kg+'</span>':'<span style="color:var(--muted)">—</span>');
+        h+='<tr><td>'+r.ex+'</td><td>'+r.sets+'</td><td>'+kg+'</td></tr>';
+      }
+    });
+    h+='</tbody></table></div></div>';
+  });
+  w.innerHTML=h;
+}
+
+function buildFlex(){
+  var w=document.getElementById('flex-wrap');var h='';
+  FLEX.forEach(function(f,i){
+    h+='<div class="fi"><div class="fi-h" onclick="tog(\'fb'+i+'\',\'fbc'+i+'\')">';
+    h+='<div class="fi-dot" style="background:'+f.c+'"></div>';
+    h+='<div><div class="fi-n">'+f.n+'</div><div class="fi-d">'+f.d+'</div></div>';
+    h+='<span class="chev" id="fbc'+i+'" style="margin-left:auto">⌄</span></div>';
+    h+='<div class="fi-b" id="fb'+i+'">'+f.h+'<div class="fi-tip" style="color:'+f.c+'">💡 '+f.t+'</div></div></div>';
+  });
+  w.innerHTML=h;
+}
+
+function buildAgenda(){
+  var w=document.getElementById('agenda-wrap');var h='';
+  AGENDA.forEach(function(d){
+    h+='<div class="cl"><div class="cl-day">'+d.day+'</div>';
+    d.items.forEach(function(it,j){
+      var k=d.day+j;var dn=checks[k]||false;
+      h+='<div class="ci"><div class="cb '+(dn?'dn':'')+'" ></div>';
+      h+='<span class="ci-t '+(dn?'dn':'')+'" >'+it.l+'</span>';
+      h+='<span class="ci-tm">'+it.t+'</span>';
+      h+='<span class="ci-c '+it.c+'">'+(labels[it.c]||it.c)+'</span></div>';
+    });
+    h+='</div>';
+  });
+  w.innerHTML=h;
+}
+
+function buildProgress(){
+  var data={
+    push:[{n:"Bench press",v:40,max:100,cls:"fy"},{n:"OHP",v:25,max:70,cls:"fy"}],
+    pull:[{n:"Deadlift",v:50,max:130,cls:"fc"},{n:"Barbell row",v:35,max:90,cls:"fc"}],
+    legs:[{n:"Squat",v:40,max:120,cls:"fo"},{n:"Leg press",v:60,max:180,cls:"fo"}]
+  };
+  if(logs.length){
+    var l=logs[0];var prev=logs[1]||{};
+    function kg(s){return s?parseFloat(s.split('×')[0].replace('kg','').trim())||0:0;}
+    if(l.bench) data.push[0].v=kg(l.bench)||data.push[0].v;
+    if(l.ohp) data.push[1].v=kg(l.ohp)||data.push[1].v;
+    if(l.dead) data.pull[0].v=kg(l.dead)||data.pull[0].v;
+    if(l.squat) data.legs[0].v=kg(l.squat)||data.legs[0].v;
+    data.push[0].prev=kg(prev.bench)||0;
+    data.push[1].prev=kg(prev.ohp)||0;
+    data.pull[0].prev=kg(prev.dead)||0;
+    data.legs[0].prev=kg(prev.squat)||0;
+  }
+  ['push','pull','legs'].forEach(function(k){
+    var el=document.getElementById('prog-'+k);var h='';
+    data[k].forEach(function(l){
+      var pct=Math.min(100,Math.round((l.v/l.max)*100));
+      var diff=l.prev?l.v-l.prev:0;
+      var dcls=diff>0?'pos':diff<0?'neg':'';
+      var dstr=diff>0?'+'+diff+'kg':diff<0?diff+'kg':'—';
+      h+='<div class="pr"><span class="pn">'+l.n+'</span><div class="pb2"><div class="pf '+l.cls+'" style="width:'+pct+'%"></div></div>';
+      h+='<span class="pv">'+l.v+'kg</span><span class="pdiff '+dcls+'">'+dstr+'</span></div>';
+    });
+    el.innerHTML=h;
+  });
+  var vols=logs.slice(0,6).reverse().map(function(l){
+    function kg(s){return s?parseFloat(s.split('×')[0].replace('kg','').trim())||0:0;}
+    return(kg(l.bench)+kg(l.squat)+kg(l.dead)+kg(l.ohp))||0;
+  });
+  while(vols.length<6)vols.unshift(0);
+  var mx=Math.max.apply(null,vols.concat([1]));
+  var wks=['W1','W2','W3','W4','W5','Nu'];var h='';
+  vols.forEach(function(v,i){
+    var ht=Math.max(4,Math.round((v/mx)*70));
+    h+='<div class="bcol"><span class="bval">'+(v||'–')+'</span><div class="bfill" style="height:'+ht+'px;opacity:'+(0.3+i*0.14).toFixed(2)+'"></div><span class="blbl">'+wks[i]+'</span></div>';
+  });
+  document.getElementById('vol-chart').innerHTML=h;
+  var lh=document.getElementById('log-history');
+  if(!logs.length){lh.innerHTML='<p style="font-size:12px;color:var(--muted)">Nog geen logs.</p>';return;}
+  var lhtml='';
+  logs.slice(0,5).forEach(function(l){
+    lhtml+='<div class="log-entry"><div class="log-date">'+l.date+'</div>';
+    if(l.bench)lhtml+='Bench: '+l.bench+'<br>';
+    if(l.squat)lhtml+='Squat: '+l.squat+'<br>';
+    if(l.dead)lhtml+='Deadlift: '+l.dead+'<br>';
+    if(l.ohp)lhtml+='OHP: '+l.ohp+'<br>';
+    if(l.body)lhtml+='Lichaam: '+l.body;
+    lhtml+='</div>';
+  });
+  lh.innerHTML=lhtml;
+}
+
+function tog(bid,cid){
+  var b=document.getElementById(bid);var c=document.getElementById(cid);
+  var op=b.classList.contains('op');
+  b.classList.toggle('op',!op);c.classList.toggle('op',!op);
+}
+
+function revealOnScroll(){
+  document.querySelectorAll('.reveal,.reveal-l').forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('visible');
+  });
+}
+
+function updateNav(){
+  var ids=['hero','about','routine','agenda','progress'];
+  var nids={hero:'nh',about:'na',routine:'nr',agenda:'ng',progress:'np'};
+  var cur='hero';
+  ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=80)cur=id;});
+  Object.values(nids).forEach(function(n){document.getElementById(n).classList.remove('on');});
+  document.getElementById(nids[cur]).classList.add('on');
+}
+
+window.addEventListener('scroll',function(){revealOnScroll();updateNav();});
+revealOnScroll();
+buildRoutine();buildFlex();buildAgenda();buildProgress();
+</script>
+</body>
+</html>
